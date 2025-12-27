@@ -1,0 +1,18 @@
+﻿<h2>Total Ventas: S/. @ViewBag.TotalVentas</h2>
+
+<canvas id="ventasChart"></canvas>
+
+@section Scripts {
+	<script>
+		new Chart(document.getElementById('ventasChart'), {
+			typeof: 'bar',
+			data: {
+				labels: ['Ventas'],
+				datasets: [{
+					label: 'Total',
+					data: [@ViewBag.TotalVentas]
+				}]
+			}
+		});
+	</script>
+}

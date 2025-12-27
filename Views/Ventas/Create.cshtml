@@ -1,0 +1,31 @@
+﻿@model App12_RestauranteIdentity.Models.Venta
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Registrar Venta";
+}
+
+<h2>🧾 Registrar Venta</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">Plato</label>
+        <select asp-for="PlatoId"
+                asp-items="ViewBag.Platos"
+                class="form-select">
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Cantidad" class="form-label"></label>
+        <input asp-for="Cantidad" class="form-control" />
+        <span asp-validation-for="Cantidad" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">💾 Registrar</button>
+    <a asp-action="Index" class="btn btn-secondary">↩️ Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
